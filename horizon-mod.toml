@@ -1,0 +1,99 @@
+id = "bobby"
+name = "Bobby"
+version = "5.2.17"
+authors = ["Johni0702 and contributors (original)", "ItsTheLemon (Horizon port)"]
+license = "LGPL-3.0-or-later"
+ported_from = { id = "bobby", version = "5.2.17+mc26.3", license = "LGPL-3.0-or-later", url = "https://github.com/Johni0702/bobby" }
+# Cloth Config's textures and language files (LGPL-3.0, src/cloth).
+namespaces = ["bobby_cloth"]
+api = "0.2"
+side = "client"
+capabilities = ["registries"]
+description = "See farther than the server allows: chunks you have visited are saved and shown again beyond its view distance. Unofficial Horizon port of Bobby by Johni0702, https://github.com/Johni0702/bobby."
+credits = "Original mod: Bobby by Johni0702, https://modrinth.com/mod/bobby"
+homepage = "https://github.com/ItsTheLemon/horizon-bobby"
+
+[native]
+game = "26.4.1"
+horizon = "ee172b7b26ebc080a62d0914363e5e3c4de68c84"
+mixins = "4b21053b491513f3991272cca1898e39889de06c"
+
+# The fake chunk manager, storage and serializer.
+[[native.module]]
+id = "client"
+file = "crates/horizon-client/src/game/blocks/stations.rs"
+name = "fnr_hit_bobby"
+source = "src/game.rs"
+
+[[native.mixin]]
+id = "frame"
+target = "horizon_client::game::native_hooks::render_frame_post::Game<'_>::native_render_frame_post"
+kind = "AFTER_CALL"
+selector = "self.fire_render_frame_post"
+ordinal = 0
+require = 1
+result = "()"
+helper = "src/mixins/bobby_frame.rs"
+bindings = [{ name = "game", ty = "&mut Game<'_>", value = "&mut *self" }]
+
+[[native.mixin]]
+id = "forgetting"
+target = "horizon_client::game::remote::level_state::Game<'_>::forget_remote_columns_body"
+kind = "HEAD"
+helper = "src/mixins/bobby_forgetting.rs"
+bindings = [{ name = "game", ty = "&mut Game<'_>", value = "&mut *self" }, { name = "gone", ty = "&mut horizon_client::fast_hash::FxHashSet<(i32, i32)>", value = "&mut *gone" }, { name = "keep_terrain", ty = "bool", value = "keep_terrain" }]
+
+[[native.mixin]]
+id = "arriving"
+target = "horizon_client::game::remote_chunks::Game<'_>::remote_chunk"
+kind = "HEAD"
+helper = "src/mixins/bobby_arriving.rs"
+bindings = [{ name = "game", ty = "&mut Game<'_>", value = "&mut *self" }, { name = "p", ty = "&play::LevelChunkWithLight", value = "p" }]
+
+[[native.mixin]]
+id = "distance_effective"
+target = "horizon_client::game::render_settings::Game<'_>::effective_render_distance"
+kind = "RETURN"
+helper = "src/mixins/bobby_distance_effective.rs"
+bindings = [{ name = "game", ty = "&Game<'_>", value = "&*self" }, { name = "value", ty = "i32", value = "$value" }]
+
+[[native.mixin]]
+id = "distance_streaming"
+target = "horizon_client::game::render_settings::Game<'_>::streaming_render_distance"
+kind = "RETURN"
+helper = "src/mixins/bobby_distance_streaming.rs"
+bindings = [{ name = "game", ty = "&Game<'_>", value = "&*self" }, { name = "value", ty = "i32", value = "$value" }]
+
+[[native.mixin]]
+id = "server_distance"
+target = "horizon_client::game::integrated::Game<'_>::follow_distances"
+kind = "HEAD"
+helper = "src/mixins/bobby_server_distance.rs"
+bindings = [{ name = "flags", ty = "&Flags", value = "flags" }]
+
+[[native.mixin]]
+id = "debug_line"
+target = "horizon_client::game::debug_lines::Game<'_>::debug_chunk_source_lines"
+kind = "RETURN"
+helper = "src/mixins/bobby_debug.rs"
+bindings = [
+    { name = "value", ty = "()", value = "$value" },
+    { name = "game", ty = "&Game<'_>", value = "&*self" },
+    { name = "d", ty = "&mut Displayer", value = "&mut *d" },
+]
+
+[[native.mixin]]
+id = "open_config_screen"
+target = "horizon_client::game::native_hooks::Game<'_>::native_settings_refresh"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/open_config_screen.rs"
+bindings = [{ name = "game", ty = "&mut Game<'_>", value = "&mut *self" }, { name = "i", ty = "usize", value = "i" }]
+
+[[native.mixin]]
+id = "close_config_screen"
+target = "horizon_client::game::native_hooks::Game<'_>::close_mod_screen"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/close_config_screen.rs"
+bindings = [{ name = "game", ty = "&mut Game<'_>", value = "&mut *self" }]
