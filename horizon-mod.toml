@@ -1,6 +1,6 @@
 id = "bobby"
 name = "Bobby"
-version = "5.2.17"
+version = "5.2.17-26.3"
 authors = ["Johni0702 and contributors (original)", "ItsTheLemon (Horizon port)"]
 license = "LGPL-3.0-or-later"
 ported_from = { id = "bobby", version = "5.2.17+mc26.3", license = "LGPL-3.0-or-later", url = "https://github.com/Johni0702/bobby" }
@@ -14,8 +14,8 @@ credits = "Original mod: Bobby by Johni0702, https://modrinth.com/mod/bobby"
 homepage = "https://github.com/ItsTheLemon/horizon-bobby"
 
 [native]
-game = "26.4.1"
-horizon = "ee172b7b26ebc080a62d0914363e5e3c4de68c84"
+game = "26.3"
+horizon = "c666da0ce8ba97d5542e9d321d40f9df10455e29"
 mixins = "4b21053b491513f3991272cca1898e39889de06c"
 
 # The fake chunk manager, storage and serializer.
@@ -74,12 +74,13 @@ bindings = [{ name = "flags", ty = "&Flags", value = "flags" }]
 [[native.mixin]]
 id = "debug_line"
 target = "horizon_client::game::debug_lines::Game<'_>::debug_chunk_source_lines"
-kind = "RETURN"
+kind = "HEAD"
+cancellable = true
 helper = "src/mixins/bobby_debug.rs"
 bindings = [
-    { name = "value", ty = "()", value = "$value" },
     { name = "game", ty = "&Game<'_>", value = "&*self" },
     { name = "d", ty = "&mut Displayer", value = "&mut *d" },
+    { name = "server", ty = "Option<&ServerDebug>", value = "server" },
 ]
 
 [[native.mixin]]
