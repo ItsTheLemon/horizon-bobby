@@ -8,7 +8,7 @@ A port of the Fabric mod [Bobby](https://modrinth.com/mod/bobby) by **Johni0702*
 
 **This is a 1:1 port, not a lookalike.** It is translated from the original mod's own source code, not a new mod inspired by it. The goal is that you get the same mod people play on Fabric: the same features, the same screens and the same settings. Anything that still differs is listed under [Differences from the Fabric mod](#differences-from-the-fabric-mod).
 
-![The server sends only 5 chunks](screenshots/before.jpg)
+![The same spot on a view distance of 5: fog without the mod, the land you already visited with it](screenshots/compare.gif)
 
 ## Download
 
@@ -52,8 +52,8 @@ Bobby remembers. Every chunk you leave behind is saved on your computer and stay
 
 Taken in game with this port, on Minecraft 26.4.1.
 
-![The same place after flying around: visited land stays visible](screenshots/after.jpg)
-*The same place after flying around: visited land stays visible*
+![View distance 5 without and with the mod](screenshots/compare.jpg)
+*View distance 5 without and with the mod*
 
 ![The settings screen](screenshots/config.jpg)
 *The settings screen*
