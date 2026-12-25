@@ -14,6 +14,7 @@ A port of the Fabric mod [Bobby](https://modrinth.com/mod/bobby) by **Johni0702*
 
 | Minecraft | Made for | Release | File |
 | --- | --- | --- | --- |
+| **26.4.1** | Horizon Nightly 2026-12-25 (`0342a42`) | [5.2.17-h1](https://github.com/ItsTheLemon/horizon-bobby/releases/tag/v5.2.17-h1) | [bobby-5.2.17-h1.hmod](https://github.com/ItsTheLemon/horizon-bobby/releases/download/v5.2.17-h1/bobby-5.2.17-h1.hmod) |
 | **26.4.1** | Horizon Nightly 2026-12-24 (`ee172b7`) | [5.2.17](https://github.com/ItsTheLemon/horizon-bobby/releases/tag/v5.2.17) | [bobby-5.2.17.hmod](https://github.com/ItsTheLemon/horizon-bobby/releases/download/v5.2.17/bobby-5.2.17.hmod) |
 | **26.3** | Horizon Nightly 2026-12-20 (`c666da0`) | [5.2.17-26.3](https://github.com/ItsTheLemon/horizon-bobby/releases/tag/v5.2.17-26.3) | [bobby-5.2.17-26.3.hmod](https://github.com/ItsTheLemon/horizon-bobby/releases/download/v5.2.17-26.3/bobby-5.2.17-26.3.hmod) |
 
